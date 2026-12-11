@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STRATOS | Mission Operations Prototype</title>
+<style>
+:root{--bg:#07101c;--panel:#0c1929;--panel2:#102238;--line:#1d3b56;--text:#e7f2ff;--muted:#8ea8c1;--cyan:#55d8ff;--green:#55e0ac;--amber:#ffca72;--red:#ff6978;--blue:#6a9cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#153655 0,#081525 50%,#050b13 100%);color:var(--text);font:14px Tahoma,Arial,sans-serif}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#07111eeF;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid var(--cyan);border-radius:10px;display:grid;place-items:center;color:var(--cyan);font-weight:bold;font-size:20px;box-shadow:0 0 20px #55d8ff22}.brand strong{letter-spacing:3px;font-size:18px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:4px;direction:ltr}
+.header-right{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:11px}.live{color:var(--green)}.live:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:7px;box-shadow:0 0 10px var(--green)}
+main{padding:14px;max-width:1600px;margin:auto}.grid{display:grid;grid-template-columns:260px minmax(380px,1fr) 330px;gap:12px}.panel{background:linear-gradient(160deg,#0d1d30f5,#091626f5);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;box-shadow:0 12px 30px #0003}.panel h2{font-size:12px;color:#b6d3ec;margin:0 0 13px;letter-spacing:.5px}.muted{color:var(--muted)}.small{font-size:10px;color:var(--muted)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#102238;border:1px solid #1d3d59;border-radius:9px;padding:10px}.metric span{display:block;color:var(--muted);font-size:10px}.metric b{font-size:23px;display:block;margin-top:5px;direction:ltr;text-align:right}.metric small{font-size:9px;color:var(--green)}
+.section{margin-top:17px;padding-top:13px;border-top:1px solid #1c344b}.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff0a;font-size:11px}.kv b{direction:ltr;color:#d5e8f8;font-weight:500}
+.center{padding:0;overflow:hidden;position:relative;min-height:570px;background:#050e1a}.stage-head{height:46px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0a1828}.stage-head b{font-size:11px;letter-spacing:1px;direction:ltr}.stage-head span{font-size:10px;color:var(--muted)}canvas{display:block;width:100%;height:450px;cursor:crosshair}.stage-foot{padding:9px 13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap}.btn{background:#122b43;border:1px solid #28506e;color:#e1f4ff;padding:9px 10px;border-radius:7px;cursor:pointer;font:11px Tahoma;transition:.15s}.btn:hover{border-color:var(--cyan);background:#173954}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.primary{background:#075579;border-color:#2ab8e8}.btn.green{border-color:#277b62;color:#9ff3d0}.btn.warn{border-color:#856333;color:#ffdb9e}.btn.danger{border-color:#873b4b;color:#ff9eaa}.btn.full{width:100%}
+select,input{background:#071626;color:var(--text);border:1px solid #2a4b67;border-radius:7px;padding:9px;font:11px Tahoma;width:100%}label{display:block;font-size:10px;color:var(--muted);margin:9px 0 5px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls .wide{grid-column:1/-1}
+.unit-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.unit{background:#0b1a2b;border:1px solid #1b354d;border-radius:7px;padding:8px;font-size:10px;display:flex;justify-content:space-between;gap:5px}.state{color:var(--green)}.state.busy{color:var(--amber)}.state.off{color:var(--red)}
+.log{max-height:230px;overflow:auto}.logitem{padding:9px 0;border-bottom:1px solid #ffffff0c;font-size:10px;line-height:1.6}.logitem time{color:#7895b1;direction:ltr;display:inline-block;margin-left:8px}.logitem .type{font-weight:bold}.logitem.warn .type{color:var(--amber)}.logitem.error .type{color:var(--red)}.logitem.good .type{color:var(--green)}
+.result{background:#081522;border:1px solid #1e3b54;border-radius:8px;padding:10px;font-size:10px;line-height:1.8;min-height:55px;color:#c4d9ec}.result strong{color:var(--cyan)}
+.bottom-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:12px}.table{width:100%;border-collapse:collapse;font-size:10px}.table th,.table td{padding:9px 7px;border-bottom:1px solid #1b344b;text-align:right}.table th{color:#8eabc5;font-weight:normal}.table td{color:#d8e9f8}.badge{padding:3px 6px;border-radius:20px;font-size:9px;background:#173a36;color:#82e9c2}.badge.warn{background:#42321b;color:#ffd48c}.badge.red{background:#411e2b;color:#ff9daa}
+.notice{border:1px solid #70562c;background:#2b2112;color:#f4d49d;border-radius:8px;padding:10px;font-size:10px;line-height:1.7;margin-top:12px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.center{grid-column:1/-1;grid-row:1}.left{grid-column:1;grid-row:2}.right{grid-column:2;grid-row:2}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:680px){header{padding:0 10px}.header-right{font-size:9px}.grid{grid-template-columns:1fr}.center,.left,.right{grid-column:1;grid-row:auto}.center{min-height:420px}canvas{height:330px}main{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">S</div><div><strong>STRATOS</strong><small>SPACE SECURITY & AUTONOMOUS MAINTENANCE</small></div></div>
+ <div class="header-right"><span class="live">محرك المحاكاة يعمل</span><span>نسخة تجريبية V2.0</span></div>
+</header>
+<main>
+<div class="grid">
+ <aside class="panel">
+  <h2>لوحة الحالة التشغيلية</h2>
+  <div class="metrics">
+   <div class="metric"><span>الوحدات المتاحة</span><b id="available">11/11</b><small>مركبات متصلة افتراضياً</small></div>
+   <div class="metric"><span>الأقمار المراقبة</span><b id="tracked">4</b><small>أهداف في ساحة المحاكاة</small></div>
+   <div class="metric"><span>الفحوص المكتملة</span><b id="scans">0</b><small>نتائج محفوظة محلياً</small></div>
+   <div class="metric"><span>الصيانات المكتملة</span><b id="repairs">0</b><small>بعد تشخيص العطل</small></div>
+  </div>
+  <div class="section"><h2>سلامة البنية</h2>
+   <div class="kv"><span>المركبات المركزية</span><b id="coreState">3 / 3 سليمة</b></div>
+   <div class="kv"><span>روبوتات الخدمة</span><b id="droneState">8 / 8 جاهزة</b></div>
+   <div class="kv"><span>المخاطر النشطة</span><b id="riskState">0</b></div>
+   <div class="kv"><span>حالة المحاكاة</span><b id="simState">نشطة</b></div>
+  </div>
+  <div class="section"><h2>قواعد التشغيل في هذا النموذج</h2>
+   <div class="result">الفحص يكشف عيباً محتملاً. التشخيص يحدد نوعه. الصيانة لا تتاح إلا بعد تشخيص عطل قابل للإصلاح وتوفر روبوت خدمة. رصد الحطام يحسب اقتراباً افتراضياً ويصدر تنبيهاً.</div>
+  </div>
+  <div class="notice">تنبيه علمي: الأرقام والبيئة المدارية هنا افتراضية لأغراض عرض المفهوم. لا يوجد اتصال حقيقي بالأقمار أو بيانات تتبع فضائي مباشرة.</div>
+ </aside>
+
+ <section class="panel center">
+  <div class="stage-head"><b>ORBITAL OPERATIONS / TOP VIEW</b><span>انقر على قمر صناعي لتحديده</span></div>
+  <canvas id="orbit" width="1000" height="600"></canvas>
+  <div class="stage-foot"><span>● الهيكل المركزي: 3 وحدات</span><span>● روبوتات الخدمة: 8</span><span>● الأقمار: 4</span><span id="clock">T+ 00:00</span></div>
+ </section>
+
+ <aside class="panel">
+  <h2>إدارة المهمة / MISSION EXECUTION</h2>
+  <label>الهدف الفضائي</label><select id="target">
+   <option value="SAT-01">SAT-01 — قمر اتصالات</option><option value="SAT-02">SAT-02 — قمر رصد أرضي</option><option value="SAT-03">SAT-03 — قمر ملاحة</option><option value="SAT-04">SAT-04 — قمر تجريبي</option>
+  </select>
+  <label>وحدة الخدمة</label><select id="drone"></select>
+  <div class="controls" style="margin-top:10px">
+   <button class="btn primary" id="scanBtn">1. فحص القمر</button>
+   <button class="btn" id="diagBtn">2. تشخيص النتيجة</button>
+   <button class="btn green" id="repairBtn" disabled>3. تنفيذ الصيانة</button>
+   <button class="btn warn" id="hazardBtn">رصد حطام افتراضي</button>
+   <button class="btn" id="dispatchBtn">إرسال وحدة للهدف</button>
+   <button class="btn" id="returnBtn">إرجاع الوحدة للمحطة</button>
+   <button class="btn wide" id="pauseBtn">إيقاف المحاكاة مؤقتاً</button>
+   <button class="btn wide" id="reportBtn">تصدير تقرير المهمة CSV</button>
+  </div>
+  <div class="section"><h2>نتيجة آخر إجراء</h2><div class="result" id="result" aria-live="polite">اختر قمراً صناعياً ثم ابدأ بالفحص. لن تُسجل أي نتيجة قبل تنفيذ الإجراء.</div></div>
+  <div class="section"><h2>حالة الروبوتات</h2><div class="unit-list" id="unitList"></div></div>
+ </aside>
+</div>
+<div class="bottom-grid">
+ <section class="panel"><h2>سجل الأهداف الفضائية</h2>
+  <table class="table"><thead><tr><th>الهدف</th><th>النوع</th><th>حالة الفحص</th><th>سلامة افتراضية</th><th>الإجراء التالي</th></tr></thead><tbody id="satRows"></tbody></table>
+ </section>
+ <section class="panel"><h2>سجل الأحداث التشغيلي</h2><div class="log" id="log"><div class="logitem good"><time>00:00</time><span class="type">SYSTEM</span> — تم تهيئة بيئة STRATOS التجريبية. بانتظار أمر المشغل.</div></div></section>
+</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const canvas=$('orbit'),ctx=canvas.getContext('2d');
+const S={
+ paused:false,elapsed:0,scans:0,repairs:0,risks:[],selected:'SAT-01',lastScan:null,
+ drones:Array.from({length:8},(_,i)=>({id:'ROBOT-'+String(i+1).padStart(2,'0'),state:'جاهز',target:null,x:0,y:0})),
+ sats:[
+ {id:'SAT-01',type:'اتصالات',x:.18,y:.27,health:100,scan:'لم يُفحص',fault:null,diagnosed:false},
+ {id:'SAT-02',type:'رصد أرضي',x:.80,y:.25,health:100,scan:'لم يُفحص',fault:null,diagnosed:false},
+ {id:'SAT-03',type:'ملاحة',x:.78,y:.76,health:100,scan:'لم يُفحص',fault:null,diagnosed:false},
+ {id:'SAT-04',type:'تجريبي',x:.19,y:.76,health:100,scan:'لم يُفحص',fault:null,diagnosed:false}
+ ],hazards:[],log:[],start:Date.now()
+};
+const cx=()=>canvas.clientWidth,cy=()=>canvas.clientHeight;
+function fit(){const dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function addLog(type,msg){const t=Math.floor(S.elapsed),stamp=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');S.log.unshift({stamp,type,msg});S.log=S.log.slice(0,40);$('log').innerHTML=S.log.map(x=>`<div class="logitem ${x.type==='ALERT'?'error':x.type==='WARN'?'warn':'good'}"><time>${x.stamp}</time><span class="type">${x.type}</span> — ${x.msg}</div>`).join('')}
+function result(html){$('result').innerHTML=html}
+function selectedSat(){return S.sats.find(s=>s.id===S.selected)}
+function chosenDrone(){return S.drones.find(d=>d.id===$('drone').value)}
+function update(){
+ $('available').textContent=(3+S.drones.filter(d=>d.state==='جاهز').length)+'/11';
+ $('tracked').textContent=S.sats.length;$('scans').textContent=S.scans;$('repairs').textContent=S.repairs;
+ $('droneState').textContent=S.drones.filter(d=>d.state==='جاهز').length+' / 8 جاهزة';
+ $('riskState').textContent=S.risks.filter(r=>!r.resolved).length;
+ $('simState').textContent=S.paused?'متوقفة مؤقتاً':'نشطة';
+ $('unitList').innerHTML=S.drones.map(d=>`<div class="unit"><span>${d.id}</span><b class="state ${d.state==='في مهمة'?'busy':''}">${d.state}</b></div>`).join('');
+ $('satRows').innerHTML=S.sats.map(s=>`<tr><td>${s.id}</td><td>${s.type}</td><td>${s.scan}</td><td>${s.health}%</td><td>${s.fault?(s.diagnosed?'جاهز للصيانة':'يتطلب تشخيصاً'):'مراقبة'}</td></tr>`).join('');
+ $('repairBtn').disabled=!(S.lastScan&&S.lastScan.id===S.selected&&S.lastScan.diagnosed&&S.lastScan.fault&&chosenDrone()?.state==='جاهز');
+ $('pauseBtn').textContent=S.paused?'استئناف المحاكاة':'إيقاف المحاكاة مؤقتاً';
+}
+function draw(){
+ const w=cx(),h=cy();ctx.clearRect(0,0,w,h);
+ const grad=ctx.createRadialGradient(w*.5,h*.48,10,w*.5,h*.48,w*.65);grad.addColorStop(0,'#102d49');grad.addColorStop(1,'#040c17');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ // stars
+ for(let i=0;i<95;i++){let x=(i*173.31)%w,y=(i*91.77)%h;ctx.fillStyle=i%4?'#7fa8c777':'#d5efff';ctx.fillRect(x,y,1.2,1.2)}
+ // orbit rings
+ ctx.save();ctx.translate(w/2,h/2);[.28,.43,.59].forEach((r,i)=>{ctx.beginPath();ctx.ellipse(0,0,w*r,h*r*.63,-.15,0,Math.PI*2);ctx.strokeStyle=['#27587a66','#327ba355','#2e5c7b44'][i];ctx.setLineDash([5,8]);ctx.stroke()});ctx.restore();ctx.setLineDash([]);
+ // earth
+ let er=Math.min(w,h)*.145;let eg=ctx.createRadialGradient(w/2-er*.35,h/2-er*.4,er*.1,w/2,h/2,er);eg.addColorStop(0,'#3486b6');eg.addColorStop(.65,'#15517f');eg.addColorStop(1,'#071c39');ctx.beginPath();ctx.arc(w/2,h/2,er,0,Math.PI*2);ctx.fillStyle=eg;ctx.fill();ctx.strokeStyle='#55baff77';ctx.lineWidth=5;ctx.stroke();
+ ctx.fillStyle='#c6e8ff';ctx.font='10px Tahoma';ctx.textAlign='center';ctx.fillText('EARTH',w/2,h/2+4);
+ // core stack schematic
+ const coreX=w/2,coreY=h/2-5;for(let i=0;i<3;i++){let yy=coreY+(i-1)*27;ctx.fillStyle='#9db8ca';ctx.fillRect(coreX-24,yy-8,48,16);ctx.fillStyle='#55d8ff';ctx.fillRect(coreX-29,yy-10,58,4);ctx.strokeStyle='#c3edff';ctx.strokeRect(coreX-24,yy-8,48,16)}
+ ctx.fillStyle='#7fdfff';ctx.font='bold 10px Tahoma';ctx.fillText('STRATOS CORE / 3',coreX,coreY+59);
+ // satellites
+ S.sats.forEach(s=>{let x=s.x*w,y=s.y*h,selected=s.id===S.selected;ctx.save();ctx.translate(x,y);ctx.rotate(-.15);ctx.fillStyle='#ffcb76';ctx.fillRect(-11,-7,22,14);ctx.fillStyle='#3274a0';ctx.fillRect(-34,-5,20,10);ctx.fillRect(14,-5,20,10);ctx.strokeStyle=selected?'#fff':'#ffc66b';ctx.lineWidth=selected?2:1;ctx.strokeRect(-12,-8,24,16);ctx.restore();ctx.beginPath();ctx.arc(x,y,selected?24:18,0,Math.PI*2);ctx.strokeStyle=selected?'#55d8ff':'#ffca7255';ctx.lineWidth=selected?2:1;ctx.stroke();ctx.fillStyle='#e7f4ff';ctx.font='11px Tahoma';ctx.textAlign='center';ctx.fillText(s.id,x,y-29);ctx.fillStyle=s.fault?'#ff6978':'#65e0b2';ctx.font='9px Tahoma';ctx.fillText(s.health+'%',x,y+34)});
+ // drones orbit core or move toward target
+ S.drones.forEach((d,i)=>{let a=i*Math.PI/4+S.elapsed*.08,rad=Math.min(w,h)*.29;let x=w/2+Math.cos(a)*rad,y=h/2+Math.sin(a)*rad*.65;if(d.target){let sat=S.sats.find(s=>s.id===d.target);if(sat){x=sat.x*w+(d.x||0);y=sat.y*h+(d.y||0)}}d.drawX=x;d.drawY=y;ctx.save();ctx.translate(x,y);ctx.fillStyle=d.state==='جاهز'?'#55e0ac':'#ffca72';ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(10,0);ctx.lineTo(0,8);ctx.lineTo(-10,0);ctx.closePath();ctx.fill();ctx.strokeStyle='#d4f7ff';ctx.stroke();ctx.restore();ctx.fillStyle='#a9c7dc';ctx.font='8px Arial';ctx.textAlign='center';ctx.fillText('R'+(i+1),x,y+18)});
+ // hazards
+ S.hazards.forEach(r=>{ctx.beginPath();ctx.arc(r.x*w,r.y*h,7,0,Math.PI*2);ctx.fillStyle='#ff6475';ctx.fill();ctx.beginPath();ctx.arc(r.x*w,r.y*h,18,0,Math.PI*2);ctx.strokeStyle='#ff647588';ctx.stroke();ctx.fillStyle='#ff9aa4';ctx.font='9px Tahoma';ctx.fillText('DEBRIS',r.x*w,r.y*h-14)});
+ ctx.fillStyle='#8eabc1';ctx.font='10px Tahoma';ctx.textAlign='left';ctx.fillText('SCHEMATIC ORBITAL VIEW • NOT TO SCALE',12,h-12);
+}
+function getFault(s){ // deterministic per target for reproducible demo, but not all satellites are defective
+ const map={'SAT-01':null,'SAT-02':'انخفاض كفاءة لوح شمسي','SAT-03':null,'SAT-04':'خلل افتراضي في وحدة استشعار'};
+ return map[s.id];
+}
+function scan(){let s=selectedSat(),d=chosenDrone();if(!d||d.state!=='جاهز'){result('لا توجد وحدة جاهزة. اختر روبوتاً بحالة «جاهز».');return}
+ d.state='في مهمة';d.target=s.id;update();addLog('TASK',`${d.id} بدأ فحص ${s.id}.`);result(`<strong>الفحص جارٍ…</strong><br>توجيه ${d.id} إلى ${s.id}، وجمع قراءات افتراضية للألواح والمكونات الخارجية.`);draw();
+ setTimeout(()=>{d.state='جاهز';d.target=null;s.scan='مكتمل';s.fault=getFault(s);s.diagnosed=false;S.scans++;S.lastScan={id:s.id,diagnosed:false,fault:s.fault};if(s.fault){result(`<strong>اكتمل الفحص: عيب محتمل</strong><br>${s.id}: ${s.fault}. انتقل إلى التشخيص لتحديد الإجراء المناسب.`);addLog('WARN',`الفحص على ${s.id} كشف مؤشراً يحتاج إلى تشخيص.`)}else{result(`<strong>اكتمل الفحص: لا توجد مؤشرات عطل في سيناريو الاختبار</strong><br>${s.id} ضمن حدود الحالة الافتراضية.`);addLog('OK',`اكتمل فحص ${s.id} دون اكتشاف عطل في سيناريو الاختبار.`)}update();draw()},1800)
+}
+function diagnose(){let s=selectedSat();if(!S.lastScan||S.lastScan.id!==s.id||s.scan!=='مكتمل'){result('لا يمكن التشخيص: نفّذ فحصاً لهذا القمر أولاً.');return}if(!s.fault){S.lastScan.diagnosed=true;result(`<strong>نتيجة التشخيص</strong><br>لا يوجد عطل مسجل في ${s.id}. لا يُنصح بتنفيذ صيانة غير لازمة.`);addLog('OK',`تشخيص ${s.id}: لا يتطلب صيانة.`)}else{s.diagnosed=true;S.lastScan.diagnosed=true;result(`<strong>تم التشخيص بنجاح</strong><br>العطل: ${s.fault}.<br>التوصية: إرسال وحدة روبوتية لتنفيذ إجراء صيانة افتراضي. أصبح زر الصيانة متاحاً.`);addLog('WARN',`تم تشخيص ${s.id}: ${s.fault}.`)}update()}
+function repair(){let s=selectedSat(),d=chosenDrone();if(!s.diagnosed||!s.fault){result('رفض تنفيذ الصيانة: يجب إكمال الفحص والتشخيص أولاً.');return}if(!d||d.state!=='جاهز'){result('رفض تنفيذ الصيانة: وحدة الخدمة المختارة غير متاحة.');return}d.state='في مهمة';d.target=s.id;update();addLog('TASK',`${d.id} بدأ صيانة ${s.id}.`);result(`<strong>عملية الصيانة جارية</strong><br>${d.id} ينفذ إجراء استبدال مكوّن افتراضي مرتبط بالعطل المشخّص.`);draw();setTimeout(()=>{s.health=Math.min(100,s.health+18);s.fault=null;s.diagnosed=false;s.scan='صيانة بعد الفحص';d.state='جاهز';d.target=null;S.repairs++;S.lastScan=null;result(`<strong>اكتملت الصيانة الافتراضية</strong><br>تمت معالجة العطل المسجل في ${s.id}. الحالة التقديرية: ${s.health}%. يلزم فحص تحقق جديد للتأكد.`);addLog('OK',`اكتملت الصيانة الافتراضية لـ ${s.id} بواسطة ${d.id}.`);update();draw()},2200)}
+function hazard(){let s=selectedSat();let angle=Math.random()*Math.PI*2,rad=.08+Math.random()*.12;let x=Math.max(.05,Math.min(.95,s.x+Math.cos(angle)*rad)),y=Math.max(.08,Math.min(.92,s.y+Math.sin(angle)*rad));let distance=Math.hypot((x-s.x)*cx(),(y-s.y)*cy());let risk=distance<100?'مرتفع':'مراقبة';let r={x,y,sat:s.id,distance,risk,resolved:false};S.hazards.push(r);S.risks.push(r);if(S.hazards.length>8)S.hazards.shift();if(risk==='مرتفع'){addLog('ALERT',`جسم افتراضي قريب من ${s.id} ضمن مسافة عرض ${Math.round(distance)}px. يتطلب تقييم مسار.`);result(`<strong style="color:var(--red)">تنبيه اقتراب افتراضي</strong><br>الجسم قريب من ${s.id} في الرسم بمسافة ${Math.round(distance)} بكسل. هذه ليست مسافة مدارية حقيقية. استخدم «إرسال وحدة للهدف» للمراقبة البصرية.`)}else{addLog('WARN',`تم رصد جسم افتراضي قرب منطقة ${s.id}، المسافة البصرية ${Math.round(distance)}px.`);result(`<strong>تم رصد جسم افتراضي</strong><br>المسافة على الرسم ${Math.round(distance)} بكسل من ${s.id}. لا يمكن تحويلها إلى كيلومترات أو تقدير تصادم حقيقي دون بيانات مدارية.`)}update();draw()}
+function dispatch(){let d=chosenDrone(),s=selectedSat();if(!d||d.state!=='جاهز'){result('الوحدة غير متاحة للإرسال.');return}d.state='في مهمة';d.target=s.id;addLog('TASK',`تم إرسال ${d.id} إلى نطاق ${s.id} للمراقبة.`);result(`<strong>تم إرسال الوحدة</strong><br>${d.id} مخصصة الآن لمراقبة نطاق ${s.id}. اختر «إرجاع الوحدة للمحطة» لإنهاء المهمة وإتاحتها مجدداً.`);update();draw()}
+function returnDrone(){let d=chosenDrone();if(!d||d.state!=='في مهمة'){result('الوحدة المختارة ليست في مهمة حالياً.');return}d.state='جاهز';d.target=null;addLog('OK',`عادت ${d.id} إلى التشكيل المركزي وأصبحت متاحة.`);result(`<strong>عودة ناجحة</strong><br>${d.id} عادت إلى تشكيل STRATOS وأصبحت جاهزة لمهمة جديدة.`);update();draw()}
+function exportCSV(){let rows=[['STRATOS SIMULATION REPORT'],['Generated at',new Date().toISOString()],['Notice','Synthetic simulation data - not real satellite telemetry'],[],['Satellite','Type','Health %','Inspection','Fault','Diagnosed'],...S.sats.map(s=>[s.id,s.type,s.health,s.scan,s.fault||'None',s.diagnosed?'Yes':'No']),[],['Robot','State','Assigned target'],...S.drones.map(d=>[d.id,d.state,d.target||'None']),[],['Event time','Type','Description'],...S.log.map(e=>[e.stamp,e.type,e.msg])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='STRATOS_Mission_Report.csv';a.click();URL.revokeObjectURL(url);addLog('OK','تم إنشاء تقرير CSV محلي من حالة المحاكاة الحالية.')}
+function tick(){if(!S.paused){S.elapsed+=.25;S.drones.forEach(d=>{if(d.target){let s=S.sats.find(x=>x.id===d.target);if(s){d.x+=(s.x*cx()-d.x)*.08;d.y+=(s.y*cy()-d.y)*.08}}});}let sec=Math.floor(S.elapsed);$('clock').textContent='T+ '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');draw();requestAnimationFrame(tick)}
+// UI wiring: every control has an explicit action and state validation.
+S.drones.forEach(d=>{let o=document.createElement('option');o.value=d.id;o.textContent=d.id;$('drone').appendChild(o)});
+$('target').addEventListener('change',e=>{S.selected=e.target.value;S.lastScan=null;update();draw();result(`تم تحديد الهدف ${S.selected}. اختر الإجراء المطلوب.`)});
+$('scanBtn').onclick=scan;$('diagBtn').onclick=diagnose;$('repairBtn').onclick=repair;$('hazardBtn').onclick=hazard;$('dispatchBtn').onclick=dispatch;$('returnBtn').onclick=returnDrone;
+$('drone').addEventListener('change',update);
+$('pauseBtn').onclick=()=>{S.paused=!S.paused;addLog('SYSTEM',S.paused?'أوقف المشغل تقدم زمن المحاكاة.':'استؤنف تقدم زمن المحاكاة.');update()};
+$('reportBtn').onclick=exportCSV;
+canvas.addEventListener('click',e=>{let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;let nearest=S.sats.map(s=>({s,d:Math.hypot((s.x-x)*r.width,(s.y-y)*r.height)})).sort((a,b)=>a.d-b.d)[0];if(nearest&&nearest.d<40){S.selected=nearest.s.id;$('target').value=S.selected;S.lastScan=null;update();draw();result(`تم تحديد ${S.selected} بالنقر على الخريطة.`)}});
+window.addEventListener('resize',fit);fit();update();addLog('SYSTEM','تم تشغيل محرك المحاكاة وإعداد 3 وحدات مركزية و8 روبوتات و4 أهداف افتراضية.');tick();
+})();
+</script>
+</body>
+</html>
